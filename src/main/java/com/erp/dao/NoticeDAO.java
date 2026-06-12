@@ -68,4 +68,87 @@ public List<Notice> getAllNotices() {
 
     return list;
 }
+public Notice getNoticeById(int id) {
+
+    Notice n = null;
+
+    try {
+
+        Connection con = DBConnection.getConnection();
+
+        String sql =
+        "SELECT * FROM Notices WHERE NoticeID=?";
+
+        PreparedStatement ps =
+        con.prepareStatement(sql);
+
+        ps.setInt(1, id);
+
+        ResultSet rs = ps.executeQuery();
+
+        if(rs.next()) {
+
+            n = new Notice();
+
+            n.setNoticeId(rs.getInt("NoticeID"));
+            n.setTitle(rs.getString("Title"));
+            n.setNoticeText(rs.getString("NoticeText"));
+            n.setNoticeDate(rs.getString("NoticeDate"));
+        }
+
+    } catch(Exception e) {
+        e.printStackTrace();
+    }
+
+    return n;
+}
+
+public boolean updateNotice(Notice n) {
+
+    try {
+
+        Connection con = DBConnection.getConnection();
+
+        String sql =
+        "UPDATE Notices SET Title=?, NoticeText=?, NoticeDate=? WHERE NoticeID=?";
+
+        PreparedStatement ps =
+        con.prepareStatement(sql);
+
+        ps.setString(1, n.getTitle());
+        ps.setString(2, n.getNoticeText());
+        ps.setString(3, n.getNoticeDate());
+        ps.setInt(4, n.getNoticeId());
+
+        return ps.executeUpdate() > 0;
+
+    } catch(Exception e) {
+        e.printStackTrace();
+    }
+
+    return false;
+}
+
+public boolean deleteNotice(int id) {
+
+    try {
+
+        Connection con = DBConnection.getConnection();
+
+        String sql =
+        "DELETE FROM Notices WHERE NoticeID=?";
+
+        PreparedStatement ps =
+        con.prepareStatement(sql);
+
+        ps.setInt(1, id);
+
+        return ps.executeUpdate() > 0;
+
+    } catch(Exception e) {
+        e.printStackTrace();
+    }
+
+    return false;
+}
 }

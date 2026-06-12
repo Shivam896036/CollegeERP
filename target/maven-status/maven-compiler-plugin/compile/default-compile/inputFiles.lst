@@ -1,5 +1,6 @@
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\EditFacultyServlet.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\dao\SubjectDAO.java
+C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\AddBookServlet.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\model\Fee.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\dao\AssignmentDAO.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\ViewStudentServlet.java
@@ -7,9 +8,11 @@ C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\Logout
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\model\Assignment.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\resources\JakartaEE10Resource.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\dao\FacultyDAO.java
+C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\DeleteNoticeServlet.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\ViewAssignmentServlet.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\SearchStudentServlet.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\ViewSubjectServlet.java
+C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\model\Book.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\AddExamServlet.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\EditStudentServlet.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\JakartaRestConfiguration.java
@@ -26,9 +29,11 @@ C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\model\Student.
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\DeleteStudentServlet.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\ViewFacultyServlet.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\UpdateStudentServlet.java
+C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\dao\BookDAO.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\AddStudentServlet.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\AddAssignmentServlet.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\ViewFeeServlet.java
+C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\EditNoticeServlet.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\dao\NoticeDAO.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\model\Attendance.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\AddAttendanceServlet.java
@@ -44,6 +49,7 @@ C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\dao\UserDAO.ja
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\AddFacultyServlet.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\model\Marks.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\model\Subject.java
+C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\UpdateNoticeServlet.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\model\Notice.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\UpdateAssignmentServlet.java
 C:\Users\Dell\Desktop\CollegeERP\CollegeERP\src\main\java\com\erp\servlet\EditAssignmentServlet.java

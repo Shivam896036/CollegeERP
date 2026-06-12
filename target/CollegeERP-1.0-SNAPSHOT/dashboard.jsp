@@ -97,41 +97,62 @@ int totalSubjects = subd.getSubjectCount();
 
 <br><br><br>
 
-<br><br>
+
 
 <a href="searchStudent.jsp">
 Search Student
 </a>
 <br><br>
 
-<br><br>
+
 
 <a href="result.jsp">
 Generate Result
 </a>
 <br><br>
-<br><br>
+
 
 <a href="addAssignment.jsp">
 Add Assignment
 </a><br><br>
-<br><br>
+
 
 <a href="ViewAssignmentServlet">
 View Assignments
 </a><br><br>
 
-<br><br>
+
 
 <a href="addNotice.jsp">
 Add Notice
 </a><br><br>
 
-<br><br>
+
 
 <a href="ViewNoticeServlet">
 View Notices
-</a><br><br>
+</a>
+
+<br><br>
+
+<a href="addBook.jsp">
+Library Management
+</a>
+<br><br>
+
+<a href="ViewBookServlet">
+View Books
+</a>
+<br><br>
+
+<a href="issueBook.jsp">
+Issue Book
+</a>
+<br><br>
+
+<a href="ViewIssuedBooksServlet">
+View Issued Books
+</a>
 
 <a href="LogoutServlet">Logout</a>
 

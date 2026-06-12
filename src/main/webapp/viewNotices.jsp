@@ -17,6 +17,7 @@
 <th>Title</th>
 <th>Notice</th>
 <th>Date</th>
+<th>Action</th>
 </tr>
 
 <%
@@ -33,6 +34,19 @@ for(Notice n : list){
 <td><%=n.getTitle()%></td>
 <td><%=n.getNoticeText()%></td>
 <td><%=n.getNoticeDate()%></td>
+<td>
+
+<a href="EditNoticeServlet?id=<%=n.getNoticeId()%>">
+Edit
+</a>
+
+|
+
+<a href="DeleteNoticeServlet?id=<%=n.getNoticeId()%>">
+Delete
+</a>
+
+</td>
 </tr>
 
 <%
