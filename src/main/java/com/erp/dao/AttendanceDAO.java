@@ -65,4 +65,89 @@ public class AttendanceDAO {
 
     return list;
 }
+    public double getAttendancePercentage(int studentId) {
+
+    double percentage = 0;
+
+    try {
+
+        Connection con = DBConnection.getConnection();
+
+        String sql =
+        "SELECT (SUM(CASE WHEN Status='Present' THEN 1 ELSE 0 END) * 100.0 / COUNT(*)) AS Percentage FROM Attendance WHERE StudentID=?";
+
+        PreparedStatement ps =
+        con.prepareStatement(sql);
+
+        ps.setInt(1, studentId);
+
+        ResultSet rs = ps.executeQuery();
+
+        if(rs.next()) {
+            percentage = rs.getDouble("Percentage");
+        }
+
+    } catch(Exception e) {
+        e.printStackTrace();
+    }
+
+    return percentage;
+}
+    public int getPresentCount(int studentId) {
+
+    int count = 0;
+
+    try {
+
+        Connection con = DBConnection.getConnection();
+
+        String sql =
+        "SELECT COUNT(*) FROM Attendance WHERE StudentID=? AND Status='Present'";
+
+        PreparedStatement ps =
+        con.prepareStatement(sql);
+
+        ps.setInt(1, studentId);
+
+        ResultSet rs = ps.executeQuery();
+
+        if(rs.next()) {
+            count = rs.getInt(1);
+        }
+
+    } catch(Exception e) {
+        e.printStackTrace();
+    }
+
+    return count;
+}
+
+public int getTotalAttendance(int studentId) {
+
+    int count = 0;
+
+    try {
+
+        Connection con = DBConnection.getConnection();
+
+        String sql =
+        "SELECT COUNT(*) FROM Attendance WHERE StudentID=?";
+
+        PreparedStatement ps =
+        con.prepareStatement(sql);
+
+        ps.setInt(1, studentId);
+
+        ResultSet rs = ps.executeQuery();
+
+        if(rs.next()) {
+            count = rs.getInt(1);
+        }
+
+    } catch(Exception e) {
+        e.printStackTrace();
+    }
+
+    return count;
+}
 }

@@ -151,4 +151,29 @@ public boolean deleteBook(int id) {
 
     return false;
 }
+public int getBookCount() {
+
+    int count = 0;
+
+    try {
+
+        Connection con = DBConnection.getConnection();
+
+        String sql = "SELECT COUNT(*) FROM Books";
+
+        PreparedStatement ps =
+        con.prepareStatement(sql);
+
+        ResultSet rs = ps.executeQuery();
+
+        if(rs.next()) {
+            count = rs.getInt(1);
+        }
+
+    } catch(Exception e) {
+        e.printStackTrace();
+    }
+
+    return count;
+}
 }

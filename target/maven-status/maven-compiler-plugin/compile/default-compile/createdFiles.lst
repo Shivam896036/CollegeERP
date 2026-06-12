@@ -27,6 +27,7 @@ com\erp\servlet\AddNoticeServlet.class
 com\erp\model\Subject.class
 com\erp\servlet\DeleteNoticeServlet.class
 com\erp\servlet\IssueBookServlet.class
+com\erp\servlet\ReturnBookServlet.class
 com\erp\servlet\EditFacultyServlet.class
 com\erp\servlet\UpdateNoticeServlet.class
 com\erp\model\Attendance.class

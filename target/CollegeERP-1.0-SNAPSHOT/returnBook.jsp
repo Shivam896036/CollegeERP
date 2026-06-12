@@ -1,17 +1,27 @@
-<%-- 
-    Document   : returnBook
-    Created on : 12-Jun-2026, 5:20:43 pm
-    Author     : Dell
---%>
-
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
-    </head>
-    <body>
-        <h1>Hello World!</h1>
-    </body>
+<head>
+<title>Return Book</title>
+</head>
+<body>
+
+<h2>Return Book</h2>
+
+<form action="ReturnBookServlet" method="post">
+
+Issue ID:
+<input type="number" name="issueId">
+
+<br><br>
+
+Return Date:
+<input type="date" name="returnDate">
+
+<br><br>
+
+<input type="submit" value="Return Book">
+
+</form>
+
+</body>
 </html>

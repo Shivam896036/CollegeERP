@@ -69,4 +69,53 @@ public List<BookIssue> getAllIssuedBooks() {
 
     return list;
 }
+public boolean returnBook(int issueId, String returnDate) {
+
+    try {
+
+        Connection con = DBConnection.getConnection();
+
+        String sql =
+        "UPDATE BookIssue SET ReturnDate=? WHERE IssueID=?";
+
+        PreparedStatement ps =
+        con.prepareStatement(sql);
+
+        ps.setString(1, returnDate);
+        ps.setInt(2, issueId);
+
+        return ps.executeUpdate() > 0;
+
+    } catch(Exception e) {
+        e.printStackTrace();
+    }
+
+    return false;
+}
+public int getIssuedBookCount() {
+
+    int count = 0;
+
+    try {
+
+        Connection con = DBConnection.getConnection();
+
+        String sql =
+        "SELECT COUNT(*) FROM BookIssue WHERE ReturnDate IS NULL";
+
+        PreparedStatement ps =
+        con.prepareStatement(sql);
+
+        ResultSet rs = ps.executeQuery();
+
+        if(rs.next()) {
+            count = rs.getInt(1);
+        }
+
+    } catch(Exception e) {
+        e.printStackTrace();
+    }
+
+    return count;
+}
 }
