@@ -7,6 +7,7 @@ public class Student {
     private String email;
     private String mobile;
     private String course;
+    private String photo;
 
     public int getStudentId() {
         return studentId;
@@ -46,5 +47,13 @@ public class Student {
 
     public void setCourse(String course) {
         this.course = course;
+    }
+
+    public String getPhoto() {
+        return photo;
+    }
+
+    public void setPhoto(String photo) {
+        this.photo = photo;
     }
 }

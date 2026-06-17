@@ -1,27 +1,131 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Add Exam</title>
+<meta charset="UTF-8">
+<title>Exam Management</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff512f,#dd2476);
+    font-family:'Segoe UI',sans-serif;
+}
+
+.exam-card{
+
+    width:550px;
+
+    background:rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+
+    padding:40px;
+
+    color:white;
+
+    box-shadow:0 10px 35px rgba(0,0,0,0.35);
+}
+
+.exam-card h2{
+    text-align:center;
+    margin-bottom:25px;
+    font-weight:bold;
+}
+
+.icon{
+    text-align:center;
+    font-size:55px;
+    margin-bottom:10px;
+}
+
+.form-control{
+    border-radius:12px;
+    padding:12px;
+}
+
+.btn-save{
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    transition:.3s;
+}
+
+.btn-save:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 5px 15px rgba(255,255,255,0.4);
+}
+
+</style>
+
 </head>
+
 <body>
 
-<h2>Add Exam</h2>
+<div class="exam-card">
 
-<form action="AddExamServlet" method="post">
+    <div class="icon">
+        <i class="fas fa-file-signature"></i>
+    </div>
 
-Exam Name:
-<input type="text" name="examName">
+    <h2>Exam Management</h2>
 
-<br><br>
+    <form action="AddExamServlet" method="post">
 
-Exam Date:
-<input type="date" name="examDate">
+        <div class="mb-3">
+            <label class="form-label">
+                Exam Name
+            </label>
 
-<br><br>
+            <input type="text"
+                   name="examName"
+                   class="form-control"
+                   placeholder="Enter Exam Name"
+                   required>
+        </div>
 
-<input type="submit" value="Save Exam">
+        <div class="mb-4">
+            <label class="form-label">
+                Exam Date
+            </label>
 
-</form>
+            <input type="date"
+                   name="examDate"
+                   class="form-control"
+                   required>
+        </div>
+
+        <button type="submit"
+                class="btn btn-light btn-save">
+
+            <i class="fas fa-save"></i>
+            Save Exam
+
+        </button>
+
+    </form>
+
+</div>
 
 </body>
 </html>

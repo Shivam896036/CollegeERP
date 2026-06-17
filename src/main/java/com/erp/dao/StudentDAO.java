@@ -13,10 +13,11 @@ public class StudentDAO {
     public boolean addStudent(Student s) {
 
         try {
+
             Connection con = DBConnection.getConnection();
 
             String sql =
-            "INSERT INTO Students(Name,Email,Mobile,Course) VALUES(?,?,?,?)";
+            "INSERT INTO Students(Name,Email,Mobile,Course,Photo) VALUES(?,?,?,?,?)";
 
             PreparedStatement ps = con.prepareStatement(sql);
 
@@ -24,6 +25,7 @@ public class StudentDAO {
             ps.setString(2, s.getEmail());
             ps.setString(3, s.getMobile());
             ps.setString(4, s.getCourse());
+            ps.setString(5, s.getPhoto());
 
             return ps.executeUpdate() > 0;
 
@@ -57,6 +59,7 @@ public class StudentDAO {
                 s.setEmail(rs.getString("Email"));
                 s.setMobile(rs.getString("Mobile"));
                 s.setCourse(rs.getString("Course"));
+                s.setPhoto(rs.getString("Photo"));
 
                 list.add(s);
             }
@@ -93,6 +96,7 @@ public class StudentDAO {
                 s.setEmail(rs.getString("Email"));
                 s.setMobile(rs.getString("Mobile"));
                 s.setCourse(rs.getString("Course"));
+                s.setPhoto(rs.getString("Photo"));
             }
 
         } catch(Exception e) {
@@ -109,7 +113,7 @@ public class StudentDAO {
             Connection con = DBConnection.getConnection();
 
             String sql =
-            "UPDATE Students SET Name=?, Email=?, Mobile=?, Course=? WHERE StudentID=?";
+            "UPDATE Students SET Name=?, Email=?, Mobile=?, Course=?, Photo=? WHERE StudentID=?";
 
             PreparedStatement ps = con.prepareStatement(sql);
 
@@ -117,7 +121,8 @@ public class StudentDAO {
             ps.setString(2, s.getEmail());
             ps.setString(3, s.getMobile());
             ps.setString(4, s.getCourse());
-            ps.setInt(5, s.getStudentId());
+            ps.setString(5, s.getPhoto());
+            ps.setInt(6, s.getStudentId());
 
             return ps.executeUpdate() > 0;
 
@@ -148,61 +153,64 @@ public class StudentDAO {
 
         return false;
     }
+
     public int getStudentCount() {
 
-    int count = 0;
+        int count = 0;
 
-    try {
+        try {
 
-        Connection con = DBConnection.getConnection();
+            Connection con = DBConnection.getConnection();
 
-        String sql = "SELECT COUNT(*) FROM Students";
+            String sql = "SELECT COUNT(*) FROM Students";
 
-        PreparedStatement ps = con.prepareStatement(sql);
+            PreparedStatement ps = con.prepareStatement(sql);
 
-        ResultSet rs = ps.executeQuery();
+            ResultSet rs = ps.executeQuery();
 
-        if(rs.next()) {
-            count = rs.getInt(1);
+            if(rs.next()) {
+                count = rs.getInt(1);
+            }
+
+        } catch(Exception e) {
+            e.printStackTrace();
         }
 
-    } catch(Exception e) {
-        e.printStackTrace();
+        return count;
     }
 
-    return count;
-}
     public Student searchStudentById(int id) {
 
-    Student s = null;
+        Student s = null;
 
-    try {
+        try {
 
-        Connection con = DBConnection.getConnection();
+            Connection con = DBConnection.getConnection();
 
-        String sql = "SELECT * FROM Students WHERE StudentID=?";
+            String sql = "SELECT * FROM Students WHERE StudentID=?";
 
-        PreparedStatement ps = con.prepareStatement(sql);
+            PreparedStatement ps = con.prepareStatement(sql);
 
-        ps.setInt(1, id);
+            ps.setInt(1, id);
 
-        ResultSet rs = ps.executeQuery();
+            ResultSet rs = ps.executeQuery();
 
-        if(rs.next()) {
+            if(rs.next()) {
 
-            s = new Student();
+                s = new Student();
 
-            s.setStudentId(rs.getInt("StudentID"));
-            s.setName(rs.getString("Name"));
-            s.setEmail(rs.getString("Email"));
-            s.setMobile(rs.getString("Mobile"));
-            s.setCourse(rs.getString("Course"));
+                s.setStudentId(rs.getInt("StudentID"));
+                s.setName(rs.getString("Name"));
+                s.setEmail(rs.getString("Email"));
+                s.setMobile(rs.getString("Mobile"));
+                s.setCourse(rs.getString("Course"));
+                s.setPhoto(rs.getString("Photo"));
+            }
+
+        } catch(Exception e) {
+            e.printStackTrace();
         }
 
-    } catch(Exception e) {
-        e.printStackTrace();
+        return s;
     }
-
-    return s;
-}
 }
